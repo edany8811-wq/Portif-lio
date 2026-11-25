@@ -47,4 +47,4 @@ lugaresLivres = lugaresLivres - 1;
 
 console.log("--- Mais um passageiro ---");
 console.log(`Com ${passageiros} passageiros, o total é ${total} escudos.`);
-console.log(`Lugares livres no barco: ${lugaresLivres}`);
+onsole.log(`Lugares livres no barco: ${lugaresLivres}`);

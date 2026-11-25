@@ -4,8 +4,8 @@ variaves:
 -const
 */ 
 
-let nome= "Daniela"; // string
-let idade= 18; // number (inteiro)
+let nome = "Daniela"; // string
+let idade = 18; // number (inteiro)
 let estaPresente = true; // boolean (true ou false)
 let altura = 1.70; // number (float)
 let nota; // underfined
@@ -107,3 +107,97 @@ console.log(`O valor atual da caixa e: ${caixa}`)
 
  console.log(`op troco e de: ${valorPago2 - precoCapuccino}`);
 
+
+ // operadores logicos
+
+ const age = 18;
+ const genero = "m";
+
+ console.log(10 > 5 && 10 > 14); // false uma das condicoes e falso
+ console.log(age >= 18 && genero === "m") // true todas as condicoes sao verdadeiras
+
+ const temCartaoFidelidade = true;
+ const temCuponDesconto = false;
+
+ console.log(temCartaoFidelidade || temCuponDesconto); // true pois uma das condicoes e verdadeira 
+ console.log(!temCartaoFidelidade); // reponde falso pois ele tem o cartoa respondido true
+
+ // Estruturas de controlo 
+
+ // Decisores
+
+ /*
+ if -> se
+ else -> senao
+else if -> senao se
+switch -> escolha
+*/
+
+/* Se (if) a idade for maior do que 18 anos entao 
+// pode entrar no churasco.
+senao se (else if) e estiver acompanhodo de um responsavelo entao 
+// pode entrar no churasco.
+Senao (else)
+// nao pode entrar no churasco.
+*/
+
+ if (age >= 18) {
+    console.log("é maior de idade");
+ }else {
+     console.log("nao é maior de idade");
+ }
+
+ if (age >= 18 && genero === "m") {
+    console.log("El e grandi y matuxu");
+ }else if (age >= 18 && genero === "f") {   
+    console.log("Ela e grandi y fémia");
+}else { 
+    console.log("identifica com outro genero");
+}
+
+const nacionalidade = "cv"
+switch (nacionalidade) { 
+case "cv":
+console.log("kualeh nha mano!")
+break;
+case "pt":
+console.log("como estás")
+break;
+case "gui":
+console.log("eh cuma de corpu")
+break;
+case "sen":
+console.log("na nga def")
+break;
+default:
+console.log("agh kuza modi stou?") }  
+                                          
+ // ciclos
+
+ // for -> usamos quando sobermos quantas vezes queresmos que um ciclo rode
+ 
+ for (let i = 1; i <= 5; i++) {  
+    console.log(`cliente numero ${i}`);
+    }
+
+    let precoTemp = 90; 
+    for ( let quantidade = 1; quantidade <= 5; quantidade++) {
+   console.log(`${quantidade} cafes custam : ${precoTemp * quantidade}`);
+    }
+
+// contador que conta de 10 a 0
+
+for (let i = 10; i >= 0; i--)
+    console.log(`Tempo restante : ${i}`);
+
+// while -> nao sabemos quando o ciclo rode e termina
+const precoMoinnho = 5000;
+const poupancaDiaria = 100;
+let totalPoupado = 0;
+let dia = 1;  
+
+while (totalPoupado <= precoMoinnho) {
+    totalPoupado += poupancaDiaria;
+    dia++;
+
+}
