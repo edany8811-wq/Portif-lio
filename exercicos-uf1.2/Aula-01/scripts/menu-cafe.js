@@ -164,6 +164,17 @@ function criarItenMenu (produto) {
         itemMenu.append(etiqueta);
     }
 
+     const botaoPedir = document.createElement("button");
+     botaoPedir.type = "button";
+     botaoPedir.textContent = "Pedir";
+     botaoPedir.className = "botao";
+     botaoPedir.disabled = !produto.disponivel;
+     botaoPedir.addEventListener("click", () => {
+        pedir(produto.codigo, 1);
+     });
+
+     itemMenu.append(botaoPedir);
+
      return itemMenu;  
       
 }
@@ -182,6 +193,9 @@ function criarItenMenu (produto) {
      const textoTotal = document.querySelector("#total");
      const semPedido = document.querySelector("#sem-pedido");
      const aviso = document.querySelector("#aviso");
+     const botaoLimpar = document.querySelector("#limpar");
+
+     botaoLimpar.addEventListener("click", limparTalao);
 
      function mostrarAviso(mensagem) {
         aviso.textContent = mensagem,
@@ -191,12 +205,16 @@ function criarItenMenu (produto) {
      function desenharTalao() {
         listtalao.innerHTML = "";
         semPedido.hidden = pedido.length > 0;
+        botaoLimpar.disabled = pedido.length === 0;
         
         for (const itemPedido of pedido) {
         const itemTalao = document.createElement("li");
-        itemTalao.textContent = `${itemPedido.quantidade} x ${itemPedido.produto.nome}: ${itemPedido.quantidade * itemPedido.preco} ECV`;
+        itemTalao.textContent = `${itemPedido.quantidade} x ${itemPedido.nome}: ${itemPedido.quantidade * itemPedido.preco} ECV`;
 
-        listtalao.appendChild(itemTalao);
+        const menos = criarBotaoTalao("-", "menos", itemPedido.codigo, "Dimninuir quantidade do produto no pedido")
+
+        const mais = criarBotaoTalao("+", "mais", itemPedido.codigo, "Aumentar quantidade do produto no pedido")
+        listaTalao.append(itemTalao , menos, mais);
         }
 
         textoTotal.textContent = calcularTotal(pedido);                                
@@ -215,8 +233,8 @@ function criarItenMenu (produto) {
         }
 
         mostrarAviso("");
-        const listaPedido = pedido.find((item) => item.codigo === codigo);
-     }
+        const linhaPedido = pedido.find((item) => item.codigo === codigo);
+     
 
      if (!linhaPedido) {
         pedido.push({
@@ -224,15 +242,39 @@ function criarItenMenu (produto) {
             nome: produto.nome,
             preco: produto.preco,
             quantidade: quantidade
-        }),
-    } else {
+        })
+    } else{
         linhaPedido.quantidade += quantidade;
         pedido.splice(pedido.indexOf(linhaPedido), 1, linhaPedido);
      }
 
      desenharTalao();
+ }  
+     function limparTalao() {
+        pedido.splice(0, pedido.length);
+        mostrarAviso("");
+        desenharTalao();
     }
 
-    pedir("2" , 2);
-    pedir("3" ,1);
-    )
+    document.addEventListener("click", () => { 
+        console.log(event.target, event.type, event.clientx, event.clienty)
+    })
+
+function criarBotaoTalao(simbolo, acao, codigo, descricao) {
+    const botao= document.createElement("button");
+     botao.type = "button";
+     botao.textContent = "simboblo";
+     botao.className = "botao botao-pequeno";
+     botao.setAttribute("aria-label", descricao);
+     botao.dataset.acao = acao;
+     botao.dataset.codigo = codigo;
+     });
+
+} 
+
+
+
+
+    pedir("2", 2);
+    pedir("1", 3);
+    pedir("4", 3)

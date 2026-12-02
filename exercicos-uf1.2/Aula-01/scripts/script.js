@@ -354,7 +354,7 @@ itemMenu3.textContent = "Mocha";
 
 menu.appendChild(itemMenu3);
 
-const button = document.querySelector("#abir-loja");
+const button = document.querySelector("#abrir-loja");
 button.addEventListener("click", () => {
     console.log("Loja aberta!");
 });
