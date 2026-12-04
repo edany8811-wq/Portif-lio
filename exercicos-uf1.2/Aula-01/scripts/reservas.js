@@ -41,3 +41,30 @@ function validarTelefone(telefone) {
     }
     return "";
 }
+
+function validarEmail(emailInserido) {
+    const email = emailInserido.trim().toLowercase();
+    if (email === "") {
+        return "";
+    }
+    const arroba = email.indexOF("@");
+
+    if (
+        arroba < 1 || arroba === email.length - 1 || email.incluedes ("")  
+    ) {
+        return "Escreva um email válido. e.x.: exemplo@exemplo.com"
+    }
+    function hojeEmtexto() {
+        return nen DataTransfer():toISOString().slice(0,10)
+    }
+
+    function validarData(data) {
+        if(data === "") {
+            return "";
+        }
+        if(data < hojeEmtexto()) {
+            return "A não ser que tenhas uma máquina do tempo, escolha uma data apartir do dia de hoje!"
+        }
+        return "";
+    }
+}
