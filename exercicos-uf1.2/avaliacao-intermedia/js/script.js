@@ -250,11 +250,12 @@ formulario.addEventListener("submit", function (evento) {//  Submit = quando se 
     ponto: campoEncontro.value,
     comentarios: campoComentarios.value,
     total: campoTotal.textContent,
-  };
+  }; 
+  
 
   inscricoes.push(inscricao); // adiciona mais um elemento 
   desenharLista(); 
-  mensagemSucesso.textContent = `Obrigado, ${inscricao.nome}! A inscrição foi registada.`;
+ mensagemSucesso.textContent = `Obrigado, ${inscricao.nome}! A inscrição foi registada.` 
   formulario.reset(); // limpa o formulario
   atualizarPreco();// chama-mos eles para atualizar 
   atualizarContador();
@@ -417,3 +418,4 @@ function desenharLista() {
   // só mostra "Ainda não há inscrições" se a lista estiver vazia
   semInscricoes.hidden = inscricoes.length > 0;
 }
+
